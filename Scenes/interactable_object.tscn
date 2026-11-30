@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bq0lupwipo0x7"]
+
+[ext_resource type="Script" uid="uid://dlod8eqwbf3n0" path="res://Scripts/interactable_object.gd" id="1_a51nr"]
+[ext_resource type="Texture2D" uid="uid://bhymoar4fyekg" path="res://Asset/Images/icon.svg" id="2_a51nr"]
+[ext_resource type="Script" uid="uid://d0w8pmcv3f7ua" path="res://Scripts/exclamation_sign.gd" id="3_5hfko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttxx8"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ttxx8"]
+radius = 280.11426
+
+[node name="InteractableObject" type="Area2D" unique_id=896098362]
+script = ExtResource("1_a51nr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700119807]
+texture = ExtResource("2_a51nr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1459678611]
+shape = SubResource("RectangleShape2D_ttxx8")
+
+[node name="ExclamationSign" type="Label" parent="." unique_id=437268025]
+unique_name_in_owner = true
+visible = false
+offset_left = -53.0
+offset_top = -335.0
+offset_right = 53.0
+offset_bottom = -43.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 32
+theme_override_font_sizes/font_size = 120
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("3_5hfko")
+
+[node name="PlayerDetectionShape2D" type="CollisionShape2D" parent="." unique_id=1051900143]
+shape = SubResource("CircleShape2D_ttxx8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

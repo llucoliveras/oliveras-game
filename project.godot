@@ -24,6 +24,10 @@ GenericData="*uid://c6nq00qky2w1h"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+Player=""
+
 [input]
 
 move_up={
