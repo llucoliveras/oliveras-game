@@ -24,7 +24,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			is_sprinting = true
 		elif event.is_released():
 			is_sprinting = false
-	print(is_sprinting)
 
 func get_snapped_move_dir(deadzone: float = 0.2) -> Vector2:
 	var input_vec := Input.get_vector("move_left", "move_right", "move_up", "move_down")
